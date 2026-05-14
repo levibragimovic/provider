@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetSpeed — Интернет, который не подведёт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0D5CF5;
+    --primary-dark: #0A338C;
+    --accent: #00D9B2;
+    --bg-dark: #0D1228;
+    --bg-light: #F7FAFF;
+    --text: #1A1F33;
+    --text-muted: #6B7188;
+    --border: #E2E6F0;
+    --white: #FFFFFF;
+    --shadow-lg: 0 20px 60px rgba(13, 92, 245, 0.12);
+    --shadow-md: 0 8px 24px rgba(13, 18, 40, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; text-decoration: none; }
+
+  /* === HEADER === */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: grid;
+    place-items: center;
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .nav-menu {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-menu a {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+  .nav-menu a:hover { color: var(--primary); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--white);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(13, 92, 245, 0.35); }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--bg-dark);
+    padding: 18px 32px;
+    font-size: 16px;
+  }
+  .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 217, 178, 0.4); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    padding: 18px 32px;
+    font-size: 16px;
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+
+  /* === HERO === */
+  .hero {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    padding: 100px 0 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(0, 217, 178, 0.15), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(13, 92, 245, 0.25), transparent 50%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(0, 217, 178, 0.15);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero-lead {
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 36px;
+    max-width: 520px;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+  }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .hero-visual {
+    position: relative;
+    height: 500px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    top: 50px;
+    left: 80px;
+    background: radial-gradient(circle, rgba(0, 217, 178, 0.4), transparent 70%);
+    filter: blur(20px);
+  }
+  .hero-visual::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    bottom: 40px;
+    right: 60px;
+    background: radial-gradient(circle, rgba(13, 92, 245, 0.5), transparent 70%);
+    filter: blur(20px);
+  }
+  .speed-card {
+    position: absolute;
+    top: 130px;
+    left: 90px;
+    width: 320px;
+    background: rgba(255, 255, 255, 0.97);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    z-index: 2;
+  }
+  .speed-card-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .speed-card-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .speed-card-unit {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .speed-card-ping {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .ping-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(0, 217, 178, 0.2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(0, 217, 178, 0.2); }
+    50% { box-shadow: 0 0 0 8px rgba(0, 217, 178, 0.05); }
+  }
+  .wifi-card {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    width: 200px;
+    padding: 18px 22px;
+    background: var(--accent);
+    color: var(--bg-dark);
+    border-radius: 16px;
+    z-index: 2;
+    box-shadow: 0 20px 40px rgba(0, 217, 178, 0.3);
+  }
+  .wifi-card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .wifi-card-sub {
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* === SECTION COMMON === */
+  section.block { padding: 120px 0; }
+  .section-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 64px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-head h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .section-head p {
+    font-size: 18px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* === ABOUT === */
+  #about { background: var(--white); }
+  .about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .about-card {
+    background: var(--bg-light);
+    border-radius: 20px;
+    padding: 36px 32px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .about-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .about-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--white);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .about-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .about-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .about-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* === TARIFFS === */
+  #tariffs { background: var(--bg-light); }
+  .tariffs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .tariff {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 40px 32px;
+    border: 2px solid transparent;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+  }
+  .tariff:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+  .tariff.featured {
+    background: linear-gradient(160deg, var(--bg-dark), var(--primary-dark));
+    color: var(--white);
+    border-color: var(--accent);
+    transform: scale(1.04);
+  }
+  .tariff.featured:hover { transform: scale(1.04) translateY(-8px); }
+  .tariff-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--bg-dark);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .tariff h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tariff-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+  .tariff.featured .tariff-desc { color: rgba(255, 255, 255, 0.7); }
+  .tariff-speed {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .tariff.featured .tariff-speed { color: var(--accent); }
+  .tariff-speed-unit {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .tariff.featured .tariff-speed-unit { color: rgba(255, 255, 255, 0.7); }
+  .tariff-features {
+    list-style: none;
+    padding: 24px 0;
+    margin: 0 0 28px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .tariff.featured .tariff-features { border-color: rgba(255, 255, 255, 0.15); }
+  .tariff-features li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    font-size: 15px;
+  }
+  .tariff-features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6' stroke='%230D1228' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat;
+  }
+  .tariff-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+  .price-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+  }
+  .price-period {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+  .tariff.featured .price-period { color: rgba(255, 255, 255, 0.7); }
+  .tariff-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--bg-light);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 15px;
+    transition: background 0.2s;
+  }
+  .tariff-btn:hover { background: var(--border); }
+  .tariff.featured .tariff-btn {
+    background: var(--accent);
+    color: var(--bg-dark);
+  }
+  .tariff.featured .tariff-btn:hover { background: var(--white); }
+
+  /* === ADVANTAGES === */
+  #advantages { background: var(--white); }
+  .advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .advantage {
+    display: flex;
+    gap: 24px;
+    padding: 32px;
+    background: var(--bg-light);
+    border-radius: 20px;
+    transition: transform 0.3s;
+  }
+  .advantage:hover { transform: translateY(-4px); }
+  .advantage-icon {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+  }
+  .advantage h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .advantage p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* === CONTACTS === */
+  #contacts {
+    background: linear-gradient(135deg, var(--bg-dark), var(--primary-dark));
+    color: var(--white);
+  }
+  #contacts .eyebrow { color: var(--accent); }
+  #contacts .section-head h2 { color: var(--white); }
+  #contacts .section-head p { color: rgba(255, 255, 255, 0.7); }
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .contact-item {
+    display: flex;
+    gap: 20px;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+  }
+  .contact-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(0, 217, 178, 0.15);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+  }
+  .contact-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+  .contact-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .contact-form {
+    background: var(--white);
+    color: var(--text);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  }
+  .contact-form h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .contact-form p {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  .form-field { margin-bottom: 16px; }
+  .form-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .form-field input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--bg-light);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-field input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--white);
+  }
+  .form-submit {
+    width: 100%;
+    padding: 16px;
+    margin-top: 8px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    font-family: inherit;
+  }
+  .form-submit:hover { background: var(--primary-dark); transform: translateY(-2px); }
+  .form-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  /* === FOOTER === */
+  footer {
+    background: #06091A;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 32px 0;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 960px) {
+    .hero-grid, .about-cards, .tariffs-grid, .advantages-grid, .contacts-grid {
+      grid-template-columns: 1fr;
+    }
+    .nav-menu { display: none; }
+    .tariff.featured { transform: none; }
+    .tariff.featured:hover { transform: translateY(-8px); }
+    .hero-visual { height: 400px; }
+    section.block { padding: 80px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <nav class="nav">
+      <a href="#" class="logo">
+        <span class="logo-icon">N</span>
+        <span>NetSpeed</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#tariffs">Тарифы</a></li>
+        <li><a href="#advantages">Преимущества</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <button class="btn btn-primary">Подключить</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">🚀 Скорость до 1 Гбит/с</span>
+        <h1>Интернет, который <span class="accent">не подведёт</span></h1>
+        <p class="hero-lead">Подключаем дома и квартиры к высокоскоростному оптоволоконному интернету. Стабильное соединение, цифровое ТВ и техподдержка 24/7 — всё в одном пакете.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-accent">Выбрать тариф →</button>
+          <button class="btn btn-ghost">Проверить адрес</button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">150K+</div>
+            <div class="stat-label">довольных абонентов</div>
+          </div>
+          <div>
+            <div class="stat-num">12 лет</div>
+            <div class="stat-label">на рынке</div>
+          </div>
+          <div>
+            <div class="stat-num">99.9%</div>
+            <div class="stat-label">uptime сети</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="speed-card">
+          <div class="speed-card-label">ВАША СКОРОСТЬ</div>
+          <div class="speed-card-value">987</div>
+          <div class="speed-card-unit">Мбит/с ↑↓</div>
+          <div class="speed-card-ping">
+            <span class="ping-dot"></span>
+            Ping: 4 мс — отлично
+          </div>
+        </div>
+        <div class="wifi-card">
+          <div class="wifi-card-title">Wi-Fi 6</div>
+          <div class="wifi-card-sub">роутер в подарок</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="block" id="about">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">О компании</span>
+      <h2>12 лет соединяем людей и технологии</h2>
+      <p>NetSpeed — телекоммуникационный оператор полного цикла. Мы строим собственную оптоволоконную сеть, обслуживаем абонентов в более чем 40 городах и развиваем цифровые сервисы для дома и бизнеса.</p>
+    </div>
+    <div class="about-cards">
+      <div class="about-card">
+        <div class="about-icon">🌐</div>
+        <div class="about-num">40+</div>
+        <div class="about-title">городов присутствия</div>
+        <div class="about-desc">Покрываем крупнейшие регионы страны и продолжаем расширяться каждый месяц.</div>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">⚡</div>
+        <div class="about-num">1 Гбит/с</div>
+        <div class="about-title">максимальная скорость</div>
+        <div class="about-desc">Современная оптоволоконная сеть GPON и Wi-Fi 6 для каждого дома.</div>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">🛠</div>
+        <div class="about-num">24/7</div>
+        <div class="about-title">техподдержка</div>
+        <div class="about-desc">Реальные инженеры на линии. Среднее время ответа — 90 секунд.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFFS -->
+<section class="block" id="tariffs">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Тарифы</span>
+      <h2>Выберите тариф, который подходит вам</h2>
+      <p>Без скрытых платежей и сложных условий. Подключение и Wi-Fi роутер — в подарок при заключении договора на год.</p>
+    </div>
+    <div class="tariffs-grid">
+
+      <div class="tariff">
+        <h3>Старт</h3>
+        <p class="tariff-desc">Для соцсетей и сёрфинга</p>
+        <div class="tariff-speed">100</div>
+        <div class="tariff-speed-unit">Мбит/с</div>
+        <ul class="tariff-features">
+          <li>Безлимитный трафик</li>
+          <li>Стабильный Wi-Fi</li>
+          <li>Базовая техподдержка</li>
+          <li>Антивирус — 1 месяц</li>
+        </ul>
+        <div class="tariff-price">
+          <span class="price-value">450 ₽</span>
+          <span class="price-period">/ мес</span>
+        </div>
+        <a href="#contacts" class="tariff-btn">Подключить</a>
+      </div>
+
+      <div class="tariff featured">
+        <span class="tariff-badge">★ Популярный</span>
+        <h3>Оптимум</h3>
+        <p class="tariff-desc">Для семьи и работы из дома</p>
+        <div class="tariff-speed">500</div>
+        <div class="tariff-speed-unit">Мбит/с</div>
+        <ul class="tariff-features">
+          <li>Безлимитный трафик</li>
+          <li>Wi-Fi 6 роутер в аренду</li>
+          <li>Цифровое ТВ — 150 каналов</li>
+          <li>Приоритетная поддержка</li>
+          <li>Статический IP</li>
+        </ul>
+        <div class="tariff-price">
+          <span class="price-value">790 ₽</span>
+          <span class="price-period">/ мес</span>
+        </div>
+        <a href="#contacts" class="tariff-btn">Подключить</a>
+      </div>
+
+      <div class="tariff">
+        <h3>Турбо</h3>
+        <p class="tariff-desc">Для геймеров и стримеров</p>
+        <div class="tariff-speed">1000</div>
+        <div class="tariff-speed-unit">Мбит/с</div>
+        <ul class="tariff-features">
+          <li>Гигабитное оптоволокно</li>
+          <li>Wi-Fi 6 mesh-система</li>
+          <li>ТВ — 250 каналов + онлайн</li>
+          <li>Поддержка 24/7 за 90 сек</li>
+          <li>Игровой режим, низкий ping</li>
+        </ul>
+        <div class="tariff-price">
+          <span class="price-value">1290 ₽</span>
+          <span class="price-period">/ мес</span>
+        </div>
+        <a href="#contacts" class="tariff-btn">Подключить</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="block" id="advantages">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Преимущества</span>
+      <h2>Почему выбирают NetSpeed</h2>
+      <p>Мы делаем интернет не просто услугой, а сервисом, на который можно положиться каждый день.</p>
+    </div>
+    <div class="advantages-grid">
+      <div class="advantage">
+        <div class="advantage-icon">⚡</div>
+        <div>
+          <h4>Своя оптоволоконная сеть</h4>
+          <p>Не зависим от посредников: контролируем каждый километр кабеля и качество соединения от магистрали до квартиры.</p>
+        </div>
+      </div>
+      <div class="advantage">
+        <div class="advantage-icon">🎁</div>
+        <div>
+          <h4>Подключение бесплатно</h4>
+          <p>Оплачиваете только первый месяц. Установка, настройка и Wi-Fi роутер — за наш счёт при договоре на год.</p>
+        </div>
+      </div>
+      <div class="advantage">
+        <div class="advantage-icon">🛡️</div>
+        <div>
+          <h4>Стабильность 99.9%</h4>
+          <p>Резервные каналы и автоматическое переключение между узлами. Если что-то пошло не так — компенсируем простой.</p>
+        </div>
+      </div>
+      <div class="advantage">
+        <div class="advantage-icon">⏱️</div>
+        <div>
+          <h4>Подключение за 24 часа</h4>
+          <p>Заявку принимаем сегодня — мастер приедет завтра. Без очередей, ожиданий и переноса дат.</p>
+        </div>
+      </div>
+      <div class="advantage">
+        <div class="advantage-icon">💬</div>
+        <div>
+          <h4>Поддержка без роботов</h4>
+          <p>На линии — живые инженеры, а не голосовое меню. Среднее время ответа — 90 секунд.</p>
+        </div>
+      </div>
+      <div class="advantage">
+        <div class="advantage-icon">📺</div>
+        <div>
+          <h4>ТВ и онлайн-кинотеатр</hh4>
+          <p>250+ каналов в HD, подписка на онлайн-кинотеатр и спортивные пакеты — всё включено в тариф.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="block" id="contacts">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Контакты</span>
+      <h2>Подключитесь за пару минут</h2>
+      <p>Оставьте заявку — перезвоним в течение 15 минут, проверим возможность подключения по адресу и поможем выбрать тариф.</p>
+    </div>
+    <div class="contacts-grid">
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Телефон</div>
+            <div class="contact-value">8 800 555-12-34</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">hello@netspeed.ru</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Офис</div>
+            <div class="contact-value">Москва, ул. Связистов, 12</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕒</div>
+          <div>
+            <div class="contact-label">Режим работы</div>
+            <div class="contact-value">Поддержка 24/7, офис: 9:00–21:00</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Спасибо! Мы перезвоним в течение 15 минут.');">
+        <h3>Оставить заявку</h3>
+        <p>Заполните форму — и мы свяжемся с вами в ближайшее время.</p>
+        <div class="form-field">
+          <label for="name">Ваше имя</label>
+          <input id="name" type="text" placeholder="Иван Иванов" required>
+        </div>
+        <div class="form-field">
+          <label for="phone">Телефон</label>
+          <input id="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="form-field">
+          <label for="address">Адрес подключения</label>
+          <input id="address" type="text" placeholder="Город, улица, дом, квартира" required>
+        </div>
+        <button type="submit" class="form-submit">Отправить заявку</button>
+        <div class="form-note">Нажимая на кнопку, вы соглашаетесь с обработкой персональных данных</div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 NetSpeed — высокоскоростной интернет для дома и бизнеса</div>
+</footer>
+
+</body>
+</html>
